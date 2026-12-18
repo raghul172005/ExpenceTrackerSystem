@@ -9,6 +9,7 @@ import DashboardSidebar, {
 } from "../../components/DashboardSidebar";
 import OverviewSection from "../../components/OverviewSection";
 import FinancialGoalsSection from "../../components/FinancialGoalsSection";
+import BudgetsSection from "../../components/BudgetsSection";
 import {
   getCurrentUser,
   getStoredAccessToken,
@@ -155,8 +156,11 @@ export default function DashboardPage() {
 
         {/* Main Workspace */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <div key={activeTab} className="animate-fade-up">
           {activeTab === "overview" ? (
             <OverviewSection user={user} onNavigate={setActiveTab} />
+          ) : activeTab === "budgets" ? (
+            <BudgetsSection />
           ) : activeTab === "goals" ? (
             <FinancialGoalsSection />
           ) : activeTab === "profile" ? (
@@ -217,6 +221,7 @@ export default function DashboardPage() {
               </span>
             </div>
           )}
+          </div>
         </main>
       </div>
     </div>

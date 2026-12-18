@@ -131,7 +131,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-2 w-full rounded-xl bg-[#1F53F0] py-3.5 text-sm font-semibold text-white shadow-md shadow-[#1F53F0]/25 transition-all hover:bg-[#1642CC] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 w-full rounded-xl bg-[#1F53F0] py-3.5 text-sm font-semibold text-white shadow-md shadow-[#1F53F0]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1642CC] hover:shadow-lg hover:shadow-[#1F53F0]/30 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? "Signing In..." : "Login"}
         </button>

@@ -6,6 +6,7 @@ const { env } = require('./config/env');
 const healthRoutes = require('./routes/health.routes');
 const authRoutes = require('./routes/auth.routes');
 const goalRoutes = require('./modules/goals/goal.routes');
+const budgetRoutes = require('./modules/budgets/routes/budget.routes');
 const {
   notFoundHandler,
   errorHandler,
@@ -34,6 +35,8 @@ app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/goals', goalRoutes);
 app.use('/api/goals', goalRoutes);
+app.use('/api/v1/budgets', budgetRoutes);
+app.use('/api/budgets', budgetRoutes);
 
 // 404 and Global Error Handling
 app.use(notFoundHandler);

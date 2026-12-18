@@ -57,6 +57,14 @@ function formatMoney(value) {
   })}`;
 }
 
+function formatCompactRupee(value) {
+  const num = Number(value || 0);
+  if (num >= 10000000) return `₹${(num / 10000000).toFixed(1)}Cr`;
+  if (num >= 100000) return `₹${(num / 100000).toFixed(1)}L`;
+  if (num >= 1000) return `₹${(num / 1000).toFixed(0)}K`;
+  return `₹${num}`;
+}
+
 export default function FinancialGoalsSection() {
   const [goals, setGoals] = useState([]);
   const [goalTypes, setGoalTypes] = useState([]);
@@ -405,7 +413,7 @@ export default function FinancialGoalsSection() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={goalChartData}
-                  margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
+                  margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#F1F4F9" />
                   <XAxis
@@ -415,11 +423,13 @@ export default function FinancialGoalsSection() {
                     tickLine={false}
                   />
                   <YAxis
+                    tickFormatter={formatCompactRupee}
                     tick={{ fontSize: 11, fill: "#6B7280" }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
+                    formatter={(value) => formatMoney(value)}
                     contentStyle={{
                       borderRadius: "12px",
                       border: "1px solid #E5EAF3",
@@ -431,12 +441,14 @@ export default function FinancialGoalsSection() {
                     dataKey="Saved"
                     stackId="a"
                     fill="#10B981"
-                    radius={[0, 0, 4, 4]}
+                    barSize={44}
+                    radius={[0, 0, 6, 6]}
                   />
                   <Bar
                     dataKey="Remaining"
                     stackId="a"
-                    fill="#E5EAF3"
+                    fill="#60A5FA"
+                    barSize={44}
                     radius={[6, 6, 0, 0]}
                   />
                 </BarChart>
@@ -462,7 +474,7 @@ export default function FinancialGoalsSection() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={monthlyFlowData}
-                  margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
+                  margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#F1F4F9" />
                   <XAxis
@@ -472,11 +484,13 @@ export default function FinancialGoalsSection() {
                     tickLine={false}
                   />
                   <YAxis
+                    tickFormatter={formatCompactRupee}
                     tick={{ fontSize: 11, fill: "#6B7280" }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
+                    formatter={(value) => formatMoney(value)}
                     contentStyle={{
                       borderRadius: "12px",
                       border: "1px solid #E5EAF3",
