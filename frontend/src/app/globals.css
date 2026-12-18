@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --brand-blue: #1f53f0;
+  --brand-blue-dark: #1642cc;
+  --brand-blue-soft: #eef3ff;
+  --surface-backdrop: #eef3fa;
+  --surface-input: #f1f4f9;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+}
+
+body {
+  background-color: var(--surface-backdrop);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
